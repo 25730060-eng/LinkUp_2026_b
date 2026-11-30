@@ -3,14 +3,12 @@
 // 화면 전환만 담당합니다. 유형 판별·JSON·저장은 이후 단계에서 추가합니다.
 // 방식: 단일 HTML, 해시(#home 등)로 화면 하나만 hidden 해제 → 브라우저 뒤로가기도 동작
 (function () {
-  var SCREENS = ['home', 'check', 'result', 'cases', 'detail', 'saved'];
+  var SCREENS = ['home', 'result', 'cases', 'detail', 'saved'];
   var TAB_SCREENS = ['home', 'cases', 'saved'];       // 1단계: 탭바 표시
-  var PARENT = { check: 'home', result: 'check', detail: 'cases' };     // 2단계: 뒤로가기 대상
+  var PARENT = { result: 'home', detail: 'cases' };     // 2단계: 뒤로가기 대상
 
   var tabs = document.querySelectorAll('#tabbar .tab');
-  var input = document.getElementById('input-text');
-  var btnCheck = document.getElementById('btn-check');
-  var inputError = document.getElementById('input-error');
+  var input = document.getElementById('home-input');          // 홈 입력창 (원문은 변수·화면에만, 저장하지 않음)
   var resultText = document.getElementById('result-text');
   var btnPaste = document.getElementById('btn-paste');
   var pasteFail = document.getElementById('paste-fail');
@@ -19,7 +17,6 @@
   var dataReady = false;                                 // JSON을 다 불러왔는지 (상세 주소로 바로 들어올 때 필요)
   var scrollMem = {};                                    // 화면별 스크롤 위치 (상세에서 돌아올 때 복원)
   var prevName = '';
-  var resultFromHome = false;                            // 홈 입력창에서 바로 확인했으면 뒤로가기는 홈으로
   var resultSummaryId = '';                              // 마이에서 연 진단 요약이면 유형 id
 
   function hashParts() { return location.hash.replace('#', '').split('/'); }
@@ -35,7 +32,7 @@
     if (name === 'result') {
       var rid = currentArg();
       if (rid && typeName[rid]) resultSummaryId = rid;           // 마이에서 연 진단 요약: 유형만 다시 보여 줌(입력 문구는 없음)
-      else if (!input.value.trim()) name = 'check';
+      else if (!input.value.trim()) name = 'home';
     }
 
     // 상세: #detail/사례id 로 사례를 찾음. 없거나 틀린 id면 목록으로 보냄 (데이터를 불러오는 중이면 목록 화면에서 기다림)
@@ -69,20 +66,15 @@
   }
 
   function goBack(fromName) {
-    go(fromName === 'detail' ? detailOrigin : (fromName === 'result' && resultSummaryId ? 'saved' : (fromName === 'result' && resultFromHome ? 'home' : (PARENT[fromName] || 'home'))));
+    go(fromName === 'detail' ? detailOrigin : (fromName === 'result' && resultSummaryId ? 'saved' : (PARENT[fromName] || 'home')));
   }
 
   window.addEventListener('hashchange', function () { show(currentName()); });
 
-  // 입력이 있어야 버튼 활성화
+  // 홈 입력창: 입력하면 오류 안내를 지움
   var MAX_LEN = 1000;                                    // 너무 긴 문구는 안내 후 줄여서 다시 입력
-  input.addEventListener('input', function () {
-    var len = input.value.trim().length;
-    btnCheck.disabled = !len || len > MAX_LEN;
-    if (len > MAX_LEN) { inputError.textContent = '문구가 너무 깁니다(' + len + '자). ' + MAX_LEN + '자 이하로 줄여서 다시 입력해 주세요'; inputError.hidden = false; }
-    else { inputError.textContent = '문구를 먼저 입력해 주세요'; inputError.hidden = true; }
-    pasteFail.hidden = true;
-  });
+  var homeErr = document.getElementById('home-input-error');
+  input.addEventListener('input', function () { homeErr.hidden = true; pasteFail.hidden = true; });
 
   // 붙여넣기 버튼: 클립보드 읽기가 막히면 기존 방법(길게 눌러 붙여넣기)을 안내
   function pasteFailed() { pasteFail.hidden = false; input.focus(); }
@@ -90,33 +82,19 @@
     if (!navigator.clipboard || !navigator.clipboard.readText) { pasteFailed(); return; }
     navigator.clipboard.readText().then(function (text) {
       if (!text.trim()) { pasteFailed(); return; }
-      input.value = text;
-      input.dispatchEvent(new Event('input'));
+      input.value = text; input.dispatchEvent(new Event('input'));
     }).catch(pasteFailed);
   });
 
-
-  // 홈에서 바로 확인: 홈 입력창의 문구를 확인 입력창으로 옮기고 결과로 이동 (원문은 저장하지 않음)
-  var homeInput = document.getElementById('home-input'), homeErr = document.getElementById('home-input-error');
-  homeInput.addEventListener('input', function () { homeErr.hidden = true; });
+  // 유형 확인하기 → 확인 결과 (화면 그리기는 show('result')에서)
   document.getElementById('btn-home-check').addEventListener('click', function () {
-    var text = homeInput.value.trim();
-    if (!text) { homeErr.textContent = '문구를 먼저 입력해 주세요'; homeErr.hidden = false; homeInput.focus(); return; }
-    if (text.length > MAX_LEN) { homeErr.textContent = '문구가 너무 깁니다(' + text.length + '자). ' + MAX_LEN + '자 이하로 줄여서 다시 입력해 주세요'; homeErr.hidden = false; homeInput.focus(); return; }
-    input.value = text; input.dispatchEvent(new Event('input'));
-    resultFromHome = true; go('result');
-  });
-
-  // 유형 확인하기 → 확인 결과 (원문은 변수·저장소에 보관하지 않고 화면에만 표시)
-  btnCheck.addEventListener('click', function () {
     var text = input.value.trim();
-    if (!text) { inputError.hidden = false; input.focus(); return; }
-    if (text.length > MAX_LEN) { input.dispatchEvent(new Event('input')); input.focus(); return; }
-    resultFromHome = false; go('result');               // 화면 그리기(renderResult)는 show('result')에서
+    if (!text) { homeErr.textContent = '문구를 먼저 입력해 주세요'; homeErr.hidden = false; input.focus(); return; }
+    if (text.length > MAX_LEN) { homeErr.textContent = '문구가 너무 깁니다(' + text.length + '자). ' + MAX_LEN + '자 이하로 줄여서 다시 입력해 주세요'; homeErr.hidden = false; input.focus(); return; }
+    go('result');
   });
 
   document.getElementById('btn-back').addEventListener('click', function () { goBack('result'); });
-  document.getElementById('btn-check-back').addEventListener('click', function () { goBack('check'); });
   document.getElementById('btn-detail-back').addEventListener('click', function () { goBack('detail'); });
 
   // 사례 카드의 '자세히 보기'·'열기' → 사례 상세 (이벤트 위임: 카드가 나중에 생성돼도 동작)
@@ -268,6 +246,16 @@
   // ----- 문구 진단: data/rules.json 키워드 비교(참고용). 입력 문구는 화면에만 표시하고 저장하지 않음 -----
   var rules = [], guides = [];
   var HILITE_EXTRA = ['급하게', '급해', '카드 정보', '인증번호', '비밀번호', '신분증', '송금', '입금', '계좌', '링크', '비밀로'];   // 하이라이트 전용(유형 판별에는 쓰지 않음)
+  // 유형별 "가장 먼저 할 일"(직접 작성한 문구, 금융감독원·경찰청 안내로 확인 예정)
+  var PRIMARY = {
+    family: ['돈이나 정보를 보내기 전에, 저장해 둔 번호로 가족에게 직접 전화하세요'],
+    agency: ['수사·세금·택배 연락은 문자 속 번호가 아닌 공식 번호로 다시 확인하세요'],
+    loan: ['돈을 먼저 보내지 말고, 금융회사 공식 번호로 직접 확인하세요'],
+    app: ['링크를 누르지 말고 앱도 설치하지 마세요', '이미 눌렀다면 앱을 지우고 112나 118에 문의하세요'],
+    fakesite: ['카드번호·인증번호를 입력하기 전에 주소가 공식 주소인지 확인하세요'],
+    accomplice: ['통장·카드를 빌려주거나 돈을 받아 전달하지 마세요'],
+    romance: ['돈을 보내지 말고 대화 내용을 캡처해 둔 뒤 112에 문의하세요']
+  };
   var DEFAULT_ACTIONS = ['메시지 속 링크·번호는 누르지 마세요', '가족·기관에 직접 전화로 확인하세요', '돈·카드·신분증 정보는 보내지 마세요'];
   var DEMAND = ['급하게', '급해', '카드 정보', '인증번호', '비밀번호', '신분증', '송금', '입금', '계좌', '돈', '보내줘', '보내 줘', '부탁'];   // 돈·정보를 요구하는 표현
   function hasAny(t, arr) { return arr.some(function (k) { return t.indexOf(norm(k)) !== -1; }); }
@@ -304,9 +292,9 @@
   }
   function fillChecks(ul, arr) { ul.replaceChildren(); arr.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); }
   function renderResult() {
-    var text = input.value.trim(), typeId = '', words = [];
+    var text = input.value.trim(), typeId = '', words = [], hits = [];
     if (resultSummaryId) typeId = resultSummaryId;
-    else { var d = diagnose(text); if (d) { typeId = d.typeId; words = d.hits.concat(HILITE_EXTRA); } }
+    else { var d = diagnose(text); if (d) { typeId = d.typeId; hits = d.hits; words = d.hits.concat(HILITE_EXTRA); } }
     $('result-found').hidden = !typeId; $('result-none').hidden = !!typeId;
     fillChecks($('none-actions'), DEFAULT_ACTIONS);
     $('result-text-wrap').hidden = !!resultSummaryId || !typeId;
@@ -315,6 +303,9 @@
     $('result-marks').textContent = n ? '표시된 부분이 의심 표현입니다(키워드 기준, 참고용)' : '';
     $('result-type').textContent = typeName[typeId] || typeId; $('result-type').dataset.typeId = typeId;
     fillChecks($('result-actions'), actionsFor(typeId));
+    fillChecks($('result-primary'), PRIMARY[typeId] || DEFAULT_ACTIONS.slice(0, 1));
+    var shown = hits.filter(function (w, i) { return hits.indexOf(w) === i; }).slice(0, 3).map(function (w) { return '\u2018' + w + '\u2019'; });
+    $('result-reason').textContent = shown.length ? shown.join(', ') + ' 표현이 있어서 \u2018' + (typeName[typeId] || typeId) + '\u2019 유형에 가깝습니다' : '';
     var cnt = cases.filter(function (p) { return p.typeId === typeId; }).length;
     $('similar-count').textContent = cnt; $('btn-similar').hidden = !cnt && dataReady; $('btn-similar').dataset.type = typeId;
     paintDiagBtn(typeId);
