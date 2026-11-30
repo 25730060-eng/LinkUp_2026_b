@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>똑똑 안심톡</title>
-<link rel="stylesheet" href="css/style.css?v=20261130h">
+<link rel="stylesheet" href="css/style.css?v=20261130i">
 </head>
 <body>
 <!-- 규칙: id = JS가 한 번만 찾는 요소 / class = 반복 요소 / data-field = JSON 필드명(camelCase) 그대로 -->
@@ -44,6 +44,8 @@
         <p class="door-sub">자녀·손주라며 온 메시지,<br>열어 보기 전에 먼저 확인하세요</p>
         <label for="home-input" class="visually-hidden">의심되는 메시지 입력</label>
         <textarea id="home-input" class="input-area" rows="4" placeholder="받은 메시지를 여기에 붙여넣기"></textarea>
+        <button id="btn-paste" type="button" class="btn">붙여넣기</button>
+        <p id="paste-fail" class="field-error" role="alert" hidden>자동 붙여넣기가 막혔습니다. 입력 칸을 길게 눌러 '붙여넣기'를 선택하세요</p>
         <p id="home-input-error" class="field-error" role="alert" hidden>문구를 먼저 입력해 주세요</p>
         <button id="btn-home-check" type="button" class="btn btn-primary btn-lg">유형 확인하기</button>
         <p class="privacy-note">입력한 문구 원문은 저장하지 않습니다</p>
@@ -83,26 +85,6 @@
   </section>
 
   <!-- ===== 1-2. 메시지 확인 (2단계 화면): 홈 히어로의 '메시지 확인하기'로 들어옴 ===== -->
-  <section id="screen-check" class="screen" data-screen="check" aria-labelledby="check-title" hidden>
-    <header class="app-header">
-      <button id="btn-check-back" type="button" class="btn-icon" aria-label="뒤로">←</button>
-      <img class="logo" alt="" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8 36V17a11 11 0 0 1 22 0v19z' stroke='%235A3B27' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='17' r='2.8' fill='%23C9A13B'/%3E%3Cpath d='M33 13.5a6 6 0 0 1 0 9M36.5 11a10 10 0 0 1 0 14' stroke='%23C9A13B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
-      <h1 id="check-title" class="app-title">똑똑 안심톡</h1>
-    </header>
-
-    <main class="screen-body">
-      <p class="page-label">메시지 확인</p>
-      <h2 class="section-title">받은 메시지를 붙여넣으세요</h2>
-      <label for="input-text" class="visually-hidden">의심되는 메시지 입력</label>
-      <textarea id="input-text" class="input-area" rows="7" placeholder="여기에 의심되는 메시지를 붙여넣기" aria-describedby="paste-help"></textarea>
-      <button id="btn-paste" type="button" class="btn">붙여넣기</button>
-      <p id="paste-help" class="help">입력 칸을 길게 눌러 붙여넣을 수도 있어요</p>
-      <p id="paste-fail" class="field-error" role="alert" hidden>자동 붙여넣기가 막혔습니다. 입력 칸을 길게 눌러 '붙여넣기'를 선택하세요</p>
-      <button id="btn-check" type="button" class="btn btn-primary btn-lg" disabled>유형 확인하기</button>
-      <p id="input-error" class="field-error" role="alert" hidden>문구를 먼저 입력해 주세요</p>
-      <p class="privacy-note">입력한 문구 원문은 저장하지 않습니다</p>
-    </main>
-  </section>
 
   <!-- ===== 2. 확인 결과 (2단계 화면) ===== -->
   <section id="screen-result" class="screen" data-screen="result" aria-labelledby="result-title" hidden>
@@ -138,6 +120,8 @@
       <div id="result-found">
         <p class="label">비슷한 유형</p>
         <p id="result-type" class="result-type" data-type-id=""></p>
+        <div class="primary-action"><p class="primary-label">가장 먼저 할 일</p><ul id="result-primary" class="primary-list"></ul></div>
+        <p id="result-reason" class="help"></p>
         <p id="result-notice" class="notice">확정 판단이 아닙니다. 참고용 안내입니다.</p>
 
         <div id="result-text-wrap">
@@ -359,7 +343,7 @@
         <div id="state-diag-empty" class="state-box" hidden>
           <p class="state-title">아직 저장한 진단 요약이 없습니다</p>
           <p class="state-desc">메시지를 확인한 뒤 "이 결과 저장"을 누르면 여기에 모입니다</p>
-          <a class="btn btn-primary" href="#check">메시지 확인하러 가기</a>
+          <a class="btn btn-primary" href="#home">메시지 확인하러 가기</a>
         </div>
       </div>
     </main>
@@ -373,6 +357,6 @@
   </nav>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="js/app.js?v=20261130h" defer></script>
+<script src="js/app.js?v=20261130i" defer></script>
 </body>
 </html>
