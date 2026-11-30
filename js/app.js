@@ -19,6 +19,7 @@
   var dataReady = false;                                 // JSON을 다 불러왔는지 (상세 주소로 바로 들어올 때 필요)
   var scrollMem = {};                                    // 화면별 스크롤 위치 (상세에서 돌아올 때 복원)
   var prevName = '';
+  var resultSummaryId = '';                              // 마이에서 연 진단 요약이면 유형 id
 
   function hashParts() { return location.hash.replace('#', '').split('/'); }
   function currentName() {
@@ -29,7 +30,12 @@
 
   function show(name) {
     // 입력 없이 확인 결과로 직접 들어오면 홈으로 되돌림 (원문은 저장하지 않으므로 새로고침 시 사라짐)
-    if (name === 'result' && !input.value.trim()) name = 'check';
+    resultSummaryId = '';
+    if (name === 'result') {
+      var rid = currentArg();
+      if (rid && typeName[rid]) resultSummaryId = rid;           // 마이에서 연 진단 요약: 유형만 다시 보여 줌(입력 문구는 없음)
+      else if (!input.value.trim()) name = 'check';
+    }
 
     // 상세: #detail/사례id 로 사례를 찾음. 없거나 틀린 id면 목록으로 보냄 (데이터를 불러오는 중이면 목록 화면에서 기다림)
     if (name === 'detail') {
@@ -42,6 +48,7 @@
     SCREENS.forEach(function (s) {
       document.getElementById('screen-' + s).hidden = (s !== name);
     });
+    if (name === 'result') renderResult();
 
     // 탭 강조는 1단계 화면에서만, 2단계는 부모 탭 기준
     var tabName = TAB_SCREENS.indexOf(name) !== -1 ? name : (name === 'detail' ? detailOrigin : PARENT[name]);
@@ -61,15 +68,18 @@
   }
 
   function goBack(fromName) {
-    go(fromName === 'detail' ? detailOrigin : (PARENT[fromName] || 'home'));
+    go(fromName === 'detail' ? detailOrigin : (fromName === 'result' && resultSummaryId ? 'saved' : (PARENT[fromName] || 'home')));
   }
 
   window.addEventListener('hashchange', function () { show(currentName()); });
 
   // 입력이 있어야 버튼 활성화
+  var MAX_LEN = 1000;                                    // 너무 긴 문구는 안내 후 줄여서 다시 입력
   input.addEventListener('input', function () {
-    btnCheck.disabled = !input.value.trim();
-    if (!inputError.hidden && input.value.trim()) inputError.hidden = true;
+    var len = input.value.trim().length;
+    btnCheck.disabled = !len || len > MAX_LEN;
+    if (len > MAX_LEN) { inputError.textContent = '문구가 너무 깁니다(' + len + '자). ' + MAX_LEN + '자 이하로 줄여서 다시 입력해 주세요'; inputError.hidden = false; }
+    else { inputError.textContent = '문구를 먼저 입력해 주세요'; inputError.hidden = true; }
     pasteFail.hidden = true;
   });
 
@@ -87,9 +97,9 @@
   // 유형 확인하기 → 확인 결과 (원문은 변수·저장소에 보관하지 않고 화면에만 표시)
   btnCheck.addEventListener('click', function () {
     var text = input.value.trim();
-    if (!text) { inputError.hidden = false; return; }
-    resultText.textContent = text;                      // textContent: 붙여넣은 문구를 HTML로 해석하지 않음
-    go('result');
+    if (!text) { inputError.hidden = false; input.focus(); return; }
+    if (text.length > MAX_LEN) { input.dispatchEvent(new Event('input')); input.focus(); return; }
+    go('result');                                       // 화면 그리기(renderResult)는 show('result')에서
   });
 
   document.getElementById('btn-back').addEventListener('click', function () { goBack('result'); });
@@ -190,6 +200,116 @@
   }
   $('btn-recent-clear').addEventListener('click', function () { recentList = []; writeRecent(); renderRecent(); });
 
+
+  // ----- 진단 요약 저장: localStorage 'ttokttok.diag.v1' = [{"typeId":"family","savedAt":"2026-11-30"}] (입력한 문구는 저장하지 않음) -----
+  var DIAG_KEY = 'ttokttok.diag.v1';
+  var diagList = readDiag();
+  function readDiag() {
+    try {
+      var a = JSON.parse(localStorage.getItem(DIAG_KEY)); if (!Array.isArray(a)) return [];
+      var seen = {};
+      return a.filter(function (x) { if (!x || typeof x.typeId !== 'string' || seen[x.typeId]) return false; seen[x.typeId] = true; return true; })
+        .map(function (x) { return { typeId: x.typeId, savedAt: typeof x.savedAt === 'string' ? x.savedAt : '' }; });
+    } catch (e) { return []; }
+  }
+  function writeDiag() { try { localStorage.setItem(DIAG_KEY, JSON.stringify(diagList)); } catch (e) { /* 저장 차단: 메모리에서만 유지 */ } }
+  function isDiagSaved(t) { return diagList.some(function (x) { return x.typeId === t; }); }
+  function toggleDiag(t) {
+    if (isDiagSaved(t)) { diagList = diagList.filter(function (x) { return x.typeId !== t; }); writeDiag(); return false; }
+    diagList.unshift({ typeId: t, savedAt: today() }); writeDiag(); return true;
+  }
+  var savedTab = 'cases';
+  function renderDiag() {
+    var items = diagList.filter(function (x) { return typeName[x.typeId]; });
+    var list = $('saved-diag-list'); list.replaceChildren();
+    items.forEach(function (x) {
+      var li = document.createElement('li'); li.className = 'case-card diag-card'; li.dataset.type = x.typeId;
+      var line = document.createElement('div'); line.className = 'case-line';
+      var head = document.createElement('span'); head.className = 'case-head';
+      var tag = document.createElement('span'); tag.className = 'case-tag'; tag.textContent = '[진단 요약]'; head.appendChild(tag);
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'btn-bookmark icon-open btn-diag-delete'; del.setAttribute('aria-label', '진단 요약 삭제');
+      del.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+      del.classList.remove('btn-bookmark');
+      var h3 = document.createElement('h3'); h3.className = 'case-title';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'case-link btn-diag-open'; b.dataset.type = x.typeId;
+      b.textContent = typeName[x.typeId] + (x.savedAt ? ' · ' + x.savedAt : ''); h3.appendChild(b);
+      line.appendChild(head); line.appendChild(del); line.appendChild(h3); li.appendChild(line); list.appendChild(li);
+    });
+    list.hidden = !items.length; $('state-diag-empty').hidden = items.length !== 0;
+    $('count-saved-diag').textContent = items.length;
+  }
+  function setSavedTab(t) {
+    savedTab = t;
+    ['cases', 'diag'].forEach(function (k) {
+      $('tab-saved-' + k).setAttribute('aria-selected', String(k === t));
+      $('saved-pane-' + (k === 'cases' ? 'cases' : 'diag')).hidden = k !== t;
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('.saved-tab'); if (t) { setSavedTab(t.dataset.tab); return; }
+    var o = e.target.closest('.btn-diag-open'); if (o) { go('result/' + encodeURIComponent(o.dataset.type)); return; }
+    var d = e.target.closest('.btn-diag-delete');
+    if (d) { var c = d.closest('.diag-card'); if (c) { toggleDiag(c.dataset.type); renderDiag(); toast('진단 요약을 삭제했습니다'); } }
+  });
+
+  // ----- 문구 진단: data/rules.json 키워드 비교(참고용). 입력 문구는 화면에만 표시하고 저장하지 않음 -----
+  var rules = [], guides = [];
+  var HILITE_EXTRA = ['급하게', '급해', '카드 정보', '인증번호', '비밀번호', '신분증', '송금', '입금', '계좌', '링크', '비밀로'];   // 하이라이트 전용(유형 판별에는 쓰지 않음)
+  var DEFAULT_ACTIONS = ['메시지 속 링크·번호는 누르지 마세요', '가족·기관에 직접 전화로 확인하세요', '돈·카드·신분증 정보는 보내지 마세요'];
+  function diagnose(text) {
+    var t = norm(text), best = null;
+    rules.forEach(function (r) {
+      var hit = (r.keywords || []).filter(function (k) { return t.indexOf(norm(k)) !== -1; });
+      if (hit.length && (!best || hit.length > best.hits.length)) best = { typeId: r.typeId, hits: hit };   // 같으면 rules.json 앞쪽 유형
+    });
+    return best;
+  }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function paintText(el, text, words) {                  // 일치한 표현을 <mark>로 감쌈 (textContent·노드 생성만 사용)
+    el.replaceChildren();
+    var all = words.filter(function (w, i) { return w && words.indexOf(w) === i; });
+    if (!all.length) { el.textContent = text; return 0; }
+    var re = new RegExp(all.map(function (w) { return w.split(/\s+/).map(escRe).join('\\s*'); }).join('|'), 'g');
+    var last = 0, m, n = 0;
+    while ((m = re.exec(text)) !== null) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      if (m.index > last) el.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var mk = document.createElement('mark'); mk.textContent = m[0]; el.appendChild(mk); n++; last = m.index + m[0].length;
+    }
+    if (last < text.length) el.appendChild(document.createTextNode(text.slice(last)));
+    return n;
+  }
+  function actionsFor(typeId) {
+    var own = guides.filter(function (g) { return g.typeId === typeId; }).map(function (g) { return g.title; }).slice(0, 3);
+    return own.length >= 3 ? own : own.concat(DEFAULT_ACTIONS).slice(0, 3);
+  }
+  function fillChecks(ul, arr) { ul.replaceChildren(); arr.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); }
+  function renderResult() {
+    var text = input.value.trim(), typeId = '', words = [];
+    if (resultSummaryId) typeId = resultSummaryId;
+    else { var d = diagnose(text); if (d) { typeId = d.typeId; words = d.hits.concat(HILITE_EXTRA); } }
+    $('result-found').hidden = !typeId; $('result-none').hidden = !!typeId;
+    fillChecks($('none-actions'), DEFAULT_ACTIONS);
+    $('result-text-wrap').hidden = !!resultSummaryId || !typeId;
+    if (!typeId) return;
+    var n = resultSummaryId ? 0 : paintText(resultText, text, words);
+    $('result-marks').textContent = n ? '표시된 부분이 의심 표현입니다(키워드 기준, 참고용)' : '';
+    $('result-type').textContent = typeName[typeId] || typeId; $('result-type').dataset.typeId = typeId;
+    fillChecks($('result-actions'), actionsFor(typeId));
+    var cnt = cases.filter(function (p) { return p.typeId === typeId; }).length;
+    $('similar-count').textContent = cnt; $('btn-similar').hidden = !cnt && dataReady; $('btn-similar').dataset.type = typeId;
+    paintDiagBtn(typeId);
+  }
+  function paintDiagBtn(typeId) { var on = isDiagSaved(typeId), b = $('btn-save-diag'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '✓ 저장됨' : '이 결과 저장'; }
+  $('btn-save-diag').addEventListener('click', function () {
+    var t = $('result-type').dataset.typeId; if (!t) return;
+    var on = toggleDiag(t); paintDiagBtn(t); renderDiag();
+    toast(on ? '"' + (typeName[t] || t) + '" 진단 요약을 저장했습니다. 마이에서 볼 수 있어요' : '저장을 취소했습니다');
+  });
+  $('btn-similar').addEventListener('click', function () {   // 같은 유형 필터를 적용한 사례 목록으로 이동
+    var t = $('btn-similar').dataset.type; state = defaultState(); state.type = t || ''; $('query').value = ''; renderList(true);
+  });
+
   // 마이 화면: 저장한 id → 사례 → 카드
   function renderSaved() {
     if (!dataReady) return;
@@ -217,6 +337,8 @@
     if (!items.length) $('saved-clear-confirm').hidden = true;
     none.hidden = items.length !== 0;
     fEmpty.hidden = items.length === 0 || shown.length !== 0;
+    $('count-saved-cases').textContent = items.length;
+    renderDiag();
   }
   $('saved-type-filters').addEventListener('click', function (e) {
     var c = e.target.closest('.chip'); if (!c) return; savedType = c.dataset.type; renderSaved();
@@ -297,7 +419,10 @@
   function loadData() {
     setLoading(true);
     var newsReq = fetchJson(NEWS_URL).catch(function (err) { console.warn('[기사 불러오기 실패]', err); return []; });   // 기사는 없어도 앱은 동작
-    return Promise.all([fetchJson(TYPES_URL), fetchJson(DATA_URL), newsReq]).then(function (res) {
+    var rulesReq = fetchJson('data/rules.json').then(function (r) { return r.rules || []; }).catch(function (err) { console.warn('[규칙 불러오기 실패]', err); return []; });   // 진단 규칙 없이도 사례는 동작
+    var guidesReq = fetchJson('data/guides.json').catch(function (err) { console.warn('[가이드 불러오기 실패]', err); return []; });
+    return Promise.all([fetchJson(TYPES_URL), fetchJson(DATA_URL), newsReq, rulesReq, guidesReq]).then(function (res) {
+      rules = res[3]; guides = res[4];
       types = res[0];
       types.forEach(function (t) { typeName[t.typeId] = t.typeName; });
       var ids = types.map(function (t) { return t.typeId; });
