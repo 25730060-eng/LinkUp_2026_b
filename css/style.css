@@ -568,3 +568,22 @@ body .case-card.mode-home .case-line,body .case-card.news-row .case-line{align-i
 body .case-card.mode-home .case-title .case-tag,body .case-card.news-row .case-title .case-tag{display:block;margin:0 0 2px;font-size:13.5px}
 body .case-card.mode-home .case-link{display:block;width:auto;padding:0}
 body .case-card.news-row .news-title{display:block}
+
+/* 11/30 저장 전체 삭제·최근 본 사례 */
+body .btn-text{background:none;border:0;padding:0 4px;min-height:36px;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer;font-family:inherit}
+body .btn-text[hidden]{display:none}
+body .saved-actions{display:flex;justify-content:flex-end;margin:6px 0 0}
+body .saved-actions[hidden],body .recent-section[hidden],body .clear-confirm[hidden]{display:none}
+body .clear-confirm{width:100%;border:1.5px solid var(--alert);border-radius:10px;padding:12px;background:#fff}
+body .clear-msg{margin:0 0 10px;font-weight:700;color:var(--alert);font-size:14.5px}
+body .clear-btns{display:flex;gap:8px}
+body .clear-btns .btn{flex:1}
+body .btn.btn-danger{background:var(--alert);color:#fff;border-color:var(--alert)}
+body .recent-section{margin-top:28px;border-top:2px solid var(--steel);padding-top:10px}
+body .recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+
+/* 11/30 정렬 토글 (목록 안 작게) */
+.sort-toggle{display:flex;flex:none;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sort-opt{min-height:44px;padding:0 10px;font-size:14px;background:#fff;border:0;color:inherit;cursor:pointer}
+.sort-opt+.sort-opt{border-left:1px solid var(--rule)}
+.sort-opt[aria-pressed="true"]{background:var(--steel);color:#fff;font-weight:700}
