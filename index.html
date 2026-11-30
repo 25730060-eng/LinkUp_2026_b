@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>똑똑 안심톡</title>
-<link rel="stylesheet" href="css/style.css?v=20261130e">
+<link rel="stylesheet" href="css/style.css?v=20261130h">
 </head>
 <body>
 <!-- 규칙: id = JS가 한 번만 찾는 요소 / class = 반복 요소 / data-field = JSON 필드명(camelCase) 그대로 -->
@@ -42,13 +42,17 @@
         </div>
         <h2 class="door-title">누구세요?</h2>
         <p class="door-sub">자녀·손주라며 온 메시지,<br>열어 보기 전에 먼저 확인하세요</p>
+        <label for="home-input" class="visually-hidden">의심되는 메시지 입력</label>
+        <textarea id="home-input" class="input-area" rows="4" placeholder="받은 메시지를 여기에 붙여넣기"></textarea>
+        <p id="home-input-error" class="field-error" role="alert" hidden>문구를 먼저 입력해 주세요</p>
+        <button id="btn-home-check" type="button" class="btn btn-primary btn-lg">유형 확인하기</button>
+        <p class="privacy-note">입력한 문구 원문은 저장하지 않습니다</p>
         <div class="hero-chat" aria-hidden="true">
           <p class="bubble"><b>⚠</b> "엄마, 나 폰 고장 났어. 문자로 연락줘"</p>
           <p class="bubble"><b>⚠</b> "아빠, 급해서 그런데 돈 좀 보내줄래?"</p>
           <p class="bubble"><b>⚠</b> "할머니, 이 링크 좀 눌러서 확인해 줘"</p>
           <span class="chat-label">이런 메시지, 의심해 보세요 (예시)</span>
         </div>
-        <a id="btn-start" class="btn btn-primary btn-lg" href="#check">메시지 확인하기</a>
       </div>
 
       <!-- 홈 사례: 사례 목록과 같은 카드 구조 재사용. 다음 주에 cases.json 최신 3건으로 대체 -->
@@ -369,6 +373,6 @@
   </nav>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="js/app.js?v=20261130e" defer></script>
+<script src="js/app.js?v=20261130h" defer></script>
 </body>
 </html>
