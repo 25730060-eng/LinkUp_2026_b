@@ -594,3 +594,4 @@ body .recent-head{display:flex;align-items:center;justify-content:space-between;
 .saved-tab[aria-selected="true"]{background:var(--steel);color:#fff;font-weight:700;border-color:var(--steel)}
 #btn-similar,#btn-save-diag{margin-top:10px}
 .btn-diag-delete{background:none;border:0;cursor:pointer;color:inherit}
+#home-input{min-height:104px}
