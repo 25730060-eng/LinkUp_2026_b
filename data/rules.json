@@ -1,11 +1,9 @@
 {
-  "note": "유형 판별 키워드 초안. 점수 계산 방식은 다음 주 결정",
+  "note": "유형 판별 키워드. keywords=출처 기준, extraKeywords=AI 보완(출처 미확인), weakKeywords=흔한 단어(돈·정보 요구 표현과 함께 있을 때만 인정)",
   "rules": [
     {
       "typeId": "family",
       "keywords": [
-        "엄마",
-        "아빠",
         "폰 고장",
         "액정 파손",
         "급전",
@@ -21,12 +19,29 @@
       "sourceUrl": "https://www.kmcc.go.kr/user.do?boardId=1113&boardSeq=53103&dc=K00000200&mode=view&page=A05030000",
       "sourceBasisDate": "2022-05-12",
       "collectedAt": "2026-11-09",
-      "origin": "직접조사"
+      "origin": "직접조사",
+      "extraKeywords": [
+        "엄마 나",
+        "아빠 나",
+        "폰 수리",
+        "휴대폰 고장",
+        "핸드폰 고장",
+        "새 번호",
+        "번호 바뀌",
+        "친구 폰",
+        "대신 송금",
+        "딸이야",
+        "아들이야"
+      ],
+      "weakKeywords": [
+        "엄마",
+        "아빠"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
     },
     {
       "typeId": "app",
       "keywords": [
-        "링크 클릭",
         "앱 설치",
         "원격",
         "부고",
@@ -44,29 +59,55 @@
       "sourceUrl": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=1&bbsId=B0000127&searchWrd=&menuNo=205021&pageIndex=3&categoryCode=&nttId=71808",
       "sourceBasisDate": "2025-07-14",
       "collectedAt": "2026-11-09",
-      "origin": "직접조사"
+      "origin": "직접조사",
+      "extraKeywords": [
+        "설치하세요",
+        "설치 후",
+        "앱을 설치",
+        "단축 URL",
+        "bit.ly",
+        "링크를 눌러",
+        "클릭하세요",
+        "원격 지원"
+      ],
+      "weakKeywords": [
+        "링크 클릭"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
     },
     {
       "typeId": "fakesite",
       "keywords": [
         "본인 확인",
-        "인증번호 입력",
-        "주소 확인"
+        "인증번호 입력"
       ],
       "source": "피싱 KISA에 신고하세요",
       "publisher": "한국인터넷진흥원(KISA)",
       "sourceUrl": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=1&bbsId=B0000127&searchWrd=&menuNo=205021&pageIndex=3&categoryCode=&nttId=71822",
       "sourceBasisDate": "2025-07-29",
       "collectedAt": "2026-11-09",
-      "origin": "직접조사"
+      "origin": "직접조사",
+      "extraKeywords": [
+        "본인인증",
+        "인증 번호",
+        "로그인 정보",
+        "비밀번호 입력",
+        "카드번호 입력",
+        "환불 신청",
+        "결제 오류",
+        "결제 페이지",
+        "90% 할인"
+      ],
+      "weakKeywords": [
+        "주소 확인"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
     },
     {
       "typeId": "agency",
       "keywords": [
         "검찰",
-        "택배",
         "무단주차",
-        "과태료",
         "국제발신",
         "사건조회",
         "자산검수",
@@ -86,7 +127,31 @@
       "sourceUrl": "https://www.boho.or.kr/kr/bbs/view.do?searchCnd=1&bbsId=B0000127&searchWrd=&menuNo=205021&pageIndex=3&categoryCode=&nttId=71808",
       "sourceBasisDate": "2025-07-14",
       "collectedAt": "2026-11-09",
-      "origin": "직접조사"
+      "origin": "직접조사",
+      "extraKeywords": [
+        "검찰청",
+        "경찰청",
+        "금융감독원",
+        "수사관",
+        "계좌 동결",
+        "명의도용",
+        "범죄 연루",
+        "출석 요구",
+        "미납 요금",
+        "체납",
+        "주소 불일치",
+        "건강보험",
+        "국세청",
+        "주소지 불일치",
+        "반송 예정",
+        "배송 불가",
+        "미수령"
+      ],
+      "weakKeywords": [
+        "택배",
+        "과태료"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
     },
     {
       "typeId": "loan",
@@ -103,7 +168,19 @@
       "sourceUrl": "https://fsc.go.kr/no010101/87882",
       "sourceBasisDate": "2026-10-06",
       "collectedAt": "2026-11-09",
-      "origin": "직접조사"
+      "origin": "직접조사",
+      "extraKeywords": [
+        "저금리",
+        "대출 승인",
+        "대출 가능",
+        "신용등급",
+        "햇살론",
+        "정부지원",
+        "지원금",
+        "보증료",
+        "수수료 선입금"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
     },
     {
       "typeId": "romance",
@@ -122,7 +199,48 @@
       "sourceBasisDate": "2026-10-15",
       "collectedAt": "2026-11-09",
       "origin": "직접조사",
-      "note": "생활법령정보는 법적 효력 있는 해석이 아님"
+      "note": "생활법령정보는 법적 효력 있는 해석이 아님",
+      "extraKeywords": [
+        "몸캠",
+        "유포",
+        "지인에게 퍼뜨",
+        "해외 파병",
+        "선물을 보냈",
+        "통관",
+        "코인 투자",
+        "결혼하자",
+        "사랑해"
+      ],
+      "extraNote": "extraKeywords는 AI가 보완한 표현(출처 미확인). keywords는 출처 기준"
+    },
+    {
+      "typeId": "accomplice",
+      "keywords": [],
+      "extraKeywords": [
+        "통장 대여",
+        "통장 빌려",
+        "계좌 대여",
+        "계좌 빌려",
+        "현금 수거",
+        "현금 전달",
+        "수거책",
+        "전달책",
+        "고수익 알바",
+        "재택 알바",
+        "체크카드 전달",
+        "일당 지급",
+        "대포통장",
+        "환전 알바"
+      ],
+      "weakKeywords": [
+        "알바"
+      ],
+      "source": null,
+      "publisher": null,
+      "sourceUrl": null,
+      "sourceBasisDate": null,
+      "collectedAt": "2026-11-30",
+      "origin": "AI보완"
     }
   ]
 }
