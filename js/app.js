@@ -19,6 +19,7 @@
   var dataReady = false;                                 // JSON을 다 불러왔는지 (상세 주소로 바로 들어올 때 필요)
   var scrollMem = {};                                    // 화면별 스크롤 위치 (상세에서 돌아올 때 복원)
   var prevName = '';
+  var resultFromHome = false;                            // 홈 입력창에서 바로 확인했으면 뒤로가기는 홈으로
   var resultSummaryId = '';                              // 마이에서 연 진단 요약이면 유형 id
 
   function hashParts() { return location.hash.replace('#', '').split('/'); }
@@ -68,7 +69,7 @@
   }
 
   function goBack(fromName) {
-    go(fromName === 'detail' ? detailOrigin : (fromName === 'result' && resultSummaryId ? 'saved' : (PARENT[fromName] || 'home')));
+    go(fromName === 'detail' ? detailOrigin : (fromName === 'result' && resultSummaryId ? 'saved' : (fromName === 'result' && resultFromHome ? 'home' : (PARENT[fromName] || 'home'))));
   }
 
   window.addEventListener('hashchange', function () { show(currentName()); });
@@ -94,12 +95,24 @@
     }).catch(pasteFailed);
   });
 
+
+  // 홈에서 바로 확인: 홈 입력창의 문구를 확인 입력창으로 옮기고 결과로 이동 (원문은 저장하지 않음)
+  var homeInput = document.getElementById('home-input'), homeErr = document.getElementById('home-input-error');
+  homeInput.addEventListener('input', function () { homeErr.hidden = true; });
+  document.getElementById('btn-home-check').addEventListener('click', function () {
+    var text = homeInput.value.trim();
+    if (!text) { homeErr.textContent = '문구를 먼저 입력해 주세요'; homeErr.hidden = false; homeInput.focus(); return; }
+    if (text.length > MAX_LEN) { homeErr.textContent = '문구가 너무 깁니다(' + text.length + '자). ' + MAX_LEN + '자 이하로 줄여서 다시 입력해 주세요'; homeErr.hidden = false; homeInput.focus(); return; }
+    input.value = text; input.dispatchEvent(new Event('input'));
+    resultFromHome = true; go('result');
+  });
+
   // 유형 확인하기 → 확인 결과 (원문은 변수·저장소에 보관하지 않고 화면에만 표시)
   btnCheck.addEventListener('click', function () {
     var text = input.value.trim();
     if (!text) { inputError.hidden = false; input.focus(); return; }
     if (text.length > MAX_LEN) { input.dispatchEvent(new Event('input')); input.focus(); return; }
-    go('result');                                       // 화면 그리기(renderResult)는 show('result')에서
+    resultFromHome = false; go('result');               // 화면 그리기(renderResult)는 show('result')에서
   });
 
   document.getElementById('btn-back').addEventListener('click', function () { goBack('result'); });
@@ -256,11 +269,17 @@
   var rules = [], guides = [];
   var HILITE_EXTRA = ['급하게', '급해', '카드 정보', '인증번호', '비밀번호', '신분증', '송금', '입금', '계좌', '링크', '비밀로'];   // 하이라이트 전용(유형 판별에는 쓰지 않음)
   var DEFAULT_ACTIONS = ['메시지 속 링크·번호는 누르지 마세요', '가족·기관에 직접 전화로 확인하세요', '돈·카드·신분증 정보는 보내지 마세요'];
+  var DEMAND = ['급하게', '급해', '카드 정보', '인증번호', '비밀번호', '신분증', '송금', '입금', '계좌', '돈', '보내줘', '보내 줘', '부탁'];   // 돈·정보를 요구하는 표현
+  function hasAny(t, arr) { return arr.some(function (k) { return t.indexOf(norm(k)) !== -1; }); }
+  function pick(t, arr) { return (arr || []).filter(function (k) { return t.indexOf(norm(k)) !== -1; }); }
+  // 판별: 확실한 키워드(keywords·extraKeywords)가 있으면 인정, 흔한 단어(weakKeywords: 엄마·택배 등)는 돈·정보 요구 표현과 함께 있을 때만 인정
   function diagnose(text) {
-    var t = norm(text), best = null;
+    var t = norm(text), best = null, demand = hasAny(t, DEMAND);
     rules.forEach(function (r) {
-      var hit = (r.keywords || []).filter(function (k) { return t.indexOf(norm(k)) !== -1; });
-      if (hit.length && (!best || hit.length > best.hits.length)) best = { typeId: r.typeId, hits: hit };   // 같으면 rules.json 앞쪽 유형
+      var strong = pick(t, (r.keywords || []).concat(r.extraKeywords || [])), weak = pick(t, r.weakKeywords);
+      if (!strong.length && !(weak.length && demand)) return;
+      if (!best || strong.length > best.strong || (strong.length === best.strong && weak.length > best.weak))
+        best = { typeId: r.typeId, strong: strong.length, weak: weak.length, hits: strong.concat(weak) };   // 같으면 rules.json 앞쪽 유형
     });
     return best;
   }
