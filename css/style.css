@@ -587,3 +587,10 @@ body .recent-head{display:flex;align-items:center;justify-content:space-between;
 .sort-opt{min-height:44px;padding:0 10px;font-size:14px;background:#fff;border:0;color:inherit;cursor:pointer}
 .sort-opt+.sort-opt{border-left:1px solid var(--rule)}
 .sort-opt[aria-pressed="true"]{background:var(--steel);color:#fff;font-weight:700}
+
+/* 11/30 진단 결과·저장함 탭 */
+.saved-tabs{display:flex;gap:8px;margin:0 0 12px}
+.saved-tab{flex:1;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:#fff;font-size:16px;color:inherit;cursor:pointer}
+.saved-tab[aria-selected="true"]{background:var(--steel);color:#fff;font-weight:700;border-color:var(--steel)}
+#btn-similar,#btn-save-diag{margin-top:10px}
+.btn-diag-delete{background:none;border:0;cursor:pointer;color:inherit}
