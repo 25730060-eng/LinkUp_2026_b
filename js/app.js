@@ -36,7 +36,7 @@
       var id = currentArg(), item = id ? findCase(id) : null;
       if (item) { fillDetail(item); }
       else if (!dataReady) { name = 'cases'; }
-      else { location.replace('#cases'); return; }
+      else { location.replace('#cases'); setTimeout(function () { toast('찾을 수 없는 사례입니다. 목록으로 이동했어요'); }, 0); return; }
     }
 
     SCREENS.forEach(function (s) {
@@ -165,6 +165,31 @@
     toast(on ? '저장했습니다. 마이에서 볼 수 있어요' : '저장을 취소했습니다');
   });
 
+  // ----- 최근 본 사례: 상세를 연 사례 id 최근 5건 (localStorage 'ttokttok.recent.v1', 형태 [{"id":"c-001","viewedAt":"2026-11-30"}]) -----
+  var RECENT_KEY = 'ttokttok.recent.v1', RECENT_MAX = 5;
+  var recentList = readRecent();
+  function readRecent() {
+    try {
+      var a = JSON.parse(localStorage.getItem(RECENT_KEY)); if (!Array.isArray(a)) return [];
+      var seen = {};
+      return a.filter(function (x) { if (!x || typeof x.id !== 'string' || seen[x.id]) return false; seen[x.id] = true; return true; })
+        .slice(0, RECENT_MAX).map(function (x) { return { id: x.id, viewedAt: typeof x.viewedAt === 'string' ? x.viewedAt : '' }; });
+    } catch (e) { return []; }
+  }
+  function writeRecent() { try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentList)); } catch (e) { /* 저장 차단: 메모리에서만 유지 */ } }
+  function addRecent(id) {
+    recentList = recentList.filter(function (x) { return x.id !== id; });
+    recentList.unshift({ id: id, viewedAt: today() }); recentList = recentList.slice(0, RECENT_MAX);
+    writeRecent(); renderRecent();
+  }
+  function renderRecent() {
+    if (!dataReady) return;
+    var list = $('recent-case-list'); list.replaceChildren();
+    recentList.map(function (x) { return findCase(x.id); }).filter(Boolean).forEach(function (p) { list.appendChild(makeCard(p, 'home')); });
+    $('recent-section').hidden = !list.children.length;
+  }
+  $('btn-recent-clear').addEventListener('click', function () { recentList = []; writeRecent(); renderRecent(); });
+
   // 마이 화면: 저장한 id → 사례 → 카드
   function renderSaved() {
     if (!dataReady) return;
@@ -188,6 +213,8 @@
       list.appendChild(li);
     });
     list.hidden = shown.length === 0;
+    $('saved-actions').hidden = items.length === 0;
+    if (!items.length) $('saved-clear-confirm').hidden = true;
     none.hidden = items.length !== 0;
     fEmpty.hidden = items.length === 0 || shown.length !== 0;
   }
@@ -195,6 +222,15 @@
     var c = e.target.closest('.chip'); if (!c) return; savedType = c.dataset.type; renderSaved();
   });
   $('btn-saved-all').addEventListener('click', function () { savedType = ''; renderSaved(); });
+  $('btn-saved-clear').addEventListener('click', function () {            // 전체 삭제: 먼저 확인 문구를 보여 줌
+    var n = savedList.map(function (x) { return findCase(x.id); }).filter(Boolean).length;
+    $('saved-clear-msg').textContent = '저장한 사례 ' + n + '건을 모두 삭제할까요?';
+    $('saved-clear-confirm').hidden = false; $('btn-saved-clear').hidden = true;
+  });
+  $('btn-saved-clear-no').addEventListener('click', function () { $('saved-clear-confirm').hidden = true; $('btn-saved-clear').hidden = false; });
+  $('btn-saved-clear-yes').addEventListener('click', function () {
+    savedList = []; writeSaved(); $('saved-clear-confirm').hidden = true; $('btn-saved-clear').hidden = false; refreshSaveUI();
+  });
 
 
   // =====================================================================
@@ -275,6 +311,7 @@
       renderNews(res[2]);
       renderList(true);
       renderSaved();
+      renderRecent();
       show(currentName());                               // 상세 주소로 바로 들어온 경우 이제 사례를 찾을 수 있음
     }).catch(function (err) {
       console.error('[불러오기 실패]', err);
@@ -295,6 +332,11 @@
   }
   $('btn-retry').addEventListener('click', loadData);
   $('btn-home-retry').addEventListener('click', loadData);
+
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest && e.target.closest('.sort-opt');
+    if (o && state) { state.sort = o.dataset.sort; renderList(true); }
+  });
 
   // ----- 조건 → 결과 배열 -----
   var SORTERS = {
@@ -396,6 +438,7 @@
     if (arr.some(function (p) { return p.isReal !== true; })) notes.push("'D' 표시가 있는 카드는 실제 사건이 아닌 더미(AI 예시) 데이터입니다.");
     if (state.filters.some(function (f) { return KEYWORD_FILTERS.indexOf(f) !== -1; })) notes.push("'요구' 조건은 단어 기준 분류라 정확하지 않을 수 있습니다.");
     $('list-notice').textContent = notes.join(' '); $('list-notice').hidden = !notes.length;
+    Array.prototype.forEach.call(document.querySelectorAll('.sort-opt'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)); });
     renderPager(pages);
     syncControls();
   }
@@ -484,7 +527,7 @@
     else { link.removeAttribute('href'); link.hidden = true; none.hidden = false; }
   }
   function fillDetail(p) {
-    $('case-detail').dataset.id = p.id; syncSaveBtn();
+    $('case-detail').dataset.id = p.id; syncSaveBtn(); addRecent(p.id);
     setSource(p.sourceUrl);
     $('case-type').textContent = (typeName[p.typeId] || p.typeId) + (p.isReal ? '' : ' · D(더미 데이터)');
     $('case-title').textContent = p.title;
