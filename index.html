@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>똑똑 안심톡</title>
-<link rel="stylesheet" href="css/style.css?v=20261130c">
+<link rel="stylesheet" href="css/style.css?v=20261130e">
 </head>
 <body>
 <!-- 규칙: id = JS가 한 번만 찾는 요소 / class = 반복 요소 / data-field = JSON 필드명(camelCase) 그대로 -->
@@ -82,10 +82,12 @@
   <section id="screen-check" class="screen" data-screen="check" aria-labelledby="check-title" hidden>
     <header class="app-header">
       <button id="btn-check-back" type="button" class="btn-icon" aria-label="뒤로">←</button>
-      <h1 id="check-title" class="app-title">메시지 확인</h1>
+      <img class="logo" alt="" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8 36V17a11 11 0 0 1 22 0v19z' stroke='%235A3B27' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='17' r='2.8' fill='%23C9A13B'/%3E%3Cpath d='M33 13.5a6 6 0 0 1 0 9M36.5 11a10 10 0 0 1 0 14' stroke='%23C9A13B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+      <h1 id="check-title" class="app-title">똑똑 안심톡</h1>
     </header>
 
     <main class="screen-body">
+      <p class="page-label">메시지 확인</p>
       <h2 class="section-title">받은 메시지를 붙여넣으세요</h2>
       <label for="input-text" class="visually-hidden">의심되는 메시지 입력</label>
       <textarea id="input-text" class="input-area" rows="7" placeholder="여기에 의심되는 메시지를 붙여넣기" aria-describedby="paste-help"></textarea>
@@ -102,10 +104,12 @@
   <section id="screen-result" class="screen" data-screen="result" aria-labelledby="result-title" hidden>
     <header class="app-header">
       <button id="btn-back" type="button" class="btn-icon" aria-label="뒤로">←</button>
-      <h1 id="result-title" class="app-title">확인 결과</h1>
+      <img class="logo" alt="" width="40" height="40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40' fill='none'%3E%3Cpath d='M8 36V17a11 11 0 0 1 22 0v19z' stroke='%235A3B27' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='19' cy='17' r='2.8' fill='%23C9A13B'/%3E%3Cpath d='M33 13.5a6 6 0 0 1 0 9M36.5 11a10 10 0 0 1 0 14' stroke='%23C9A13B' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+      <h1 id="result-title" class="app-title">똑똑 안심톡</h1>
     </header>
 
     <main class="screen-body">
+      <p class="page-label">확인 결과</p>
       <details id="already-sent" class="fold">
         <summary class="fold-summary">이미 돈을 보내거나 정보를 알려줬어요</summary>
         <div class="fold-body">
@@ -129,31 +133,34 @@
 
       <div id="result-found">
         <p class="label">비슷한 유형</p>
-        <p id="result-type" class="result-type" data-type-id="">가족 사칭 + 금융정보 요구</p>
+        <p id="result-type" class="result-type" data-type-id=""></p>
         <p id="result-notice" class="notice">확정 판단이 아닙니다. 참고용 안내입니다.</p>
 
-        <h2 class="section-title">입력한 문구</h2>
-        <p id="result-text" class="result-text">엄마 폰 고장 나서 <mark>급하게</mark> <mark>카드 정보</mark> 좀 보내줘</p>
+        <div id="result-text-wrap">
+          <h2 class="section-title">입력한 문구</h2>
+          <p id="result-text" class="result-text"></p>
+          <p id="result-marks" class="help"></p>
+        </div>
 
         <h2 class="section-title">지금 해야 할 일</h2>
-        <ul id="result-actions" class="check-list">
-          <li>메시지 속 링크·번호는 누르지 마세요</li>
-          <li>가족에게 직접 전화로 확인하세요</li>
-          <li>카드·신분증 정보는 보내지 마세요</li>
-        </ul>
+        <ul id="result-actions" class="check-list"></ul>
 
         <div class="hotline-links">
           <a id="call-112" class="btn" href="tel:112">경찰청 112</a>
           <a id="call-1332" class="btn" href="tel:1332">금융감독원 1332</a>
         </div>
 
-        <a id="btn-similar" class="btn btn-wide" href="#cases"><span>사례 <span id="similar-count">7</span>건 보기</span></a>
+        <a id="btn-similar" class="btn btn-wide" href="#cases"><span>같은 유형 사례 <span id="similar-count">0</span>건 보기</span></a>
+        <button id="btn-save-diag" type="button" class="btn btn-wide" aria-pressed="false">이 결과 저장</button>
+        <p class="privacy-note">저장하는 것은 유형과 날짜뿐이고, 입력한 문구는 저장하지 않습니다</p>
       </div>
 
       <!-- 상태 영역: 유형 없음 (기본 숨김) -->
       <div id="result-none" class="state-box" hidden>
         <p class="state-title">비슷한 유형을 찾지 못했습니다</p>
         <p class="state-desc">안전하다는 뜻은 아닙니다. 링크를 누르거나 돈·정보를 보내기 전에, 가족에게 직접 전화해서 확인하세요.</p>
+        <ul class="check-list" id="none-actions"></ul>
+        <a class="btn btn-wide" href="#cases">사례 둘러보기</a>
         <div class="hotline-links">
           <a class="btn" href="tel:112">경찰청 112</a>
           <a class="btn" href="tel:1332">금융감독원 1332</a>
@@ -296,6 +303,12 @@
     <main class="screen-body">
       <h2 id="saved-title" class="page-title">마이</h2>
 
+      <div class="saved-tabs" role="tablist" aria-label="저장함 종류">
+        <button id="tab-saved-cases" type="button" role="tab" class="saved-tab" data-tab="cases" aria-selected="true">사례 <span id="count-saved-cases">0</span></button>
+        <button id="tab-saved-diag" type="button" role="tab" class="saved-tab" data-tab="diag" aria-selected="false">진단 요약 <span id="count-saved-diag">0</span></button>
+      </div>
+
+      <div id="saved-pane-cases" role="tabpanel" aria-labelledby="tab-saved-cases">
       <div class="filters">
         <p id="saved-type-filter-label" class="filter-label">유형</p>
         <div id="saved-type-filters" class="chips" role="group" aria-labelledby="saved-type-filter-label"></div>
@@ -335,6 +348,16 @@
         </div>
         <ul id="recent-case-list" class="card-list"></ul>
       </section>
+      </div>
+
+      <div id="saved-pane-diag" role="tabpanel" aria-labelledby="tab-saved-diag" hidden>
+        <ul id="saved-diag-list" class="card-list" hidden></ul>
+        <div id="state-diag-empty" class="state-box" hidden>
+          <p class="state-title">아직 저장한 진단 요약이 없습니다</p>
+          <p class="state-desc">메시지를 확인한 뒤 "이 결과 저장"을 누르면 여기에 모입니다</p>
+          <a class="btn btn-primary" href="#check">메시지 확인하러 가기</a>
+        </div>
+      </div>
     </main>
   </section>
 
@@ -346,6 +369,6 @@
   </nav>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="js/app.js?v=20261130c" defer></script>
+<script src="js/app.js?v=20261130e" defer></script>
 </body>
 </html>
