@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- 똑똑 안심톡 wireframe v0.6 (2026-11-23) · 변경 이력은 README.md -->
+<!-- 똑똑 안심톡 wireframe v0.7 (2026-11-30) · 변경 이력은 README.md -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>똑똑 안심톡</title>
-<link rel="stylesheet" href="css/style.css?v=20261123l">
+<link rel="stylesheet" href="css/style.css?v=20261130b">
 </head>
 <body>
 <!-- 규칙: id = JS가 한 번만 찾는 요소 / class = 반복 요소 / data-field = JSON 필드명(camelCase) 그대로 -->
@@ -193,6 +193,10 @@
 
         <div class="sort-row">
           <p class="result-count" aria-live="polite"><strong><span id="result-count">0</span>건</strong> <span id="filter-count" class="filter-note"></span></p>
+          <div class="sort-toggle" role="group" aria-label="정렬">
+            <button type="button" class="sort-opt" data-sort="latest" aria-pressed="true">최신순</button>
+            <button type="button" class="sort-opt" data-sort="type" aria-pressed="false">유형순</button>
+          </div>
           <button id="btn-reset-all" type="button" class="btn btn-reset" aria-label="조건 초기화">↺</button>
         </div>
       </div>
@@ -274,7 +278,6 @@
         <p id="source-none" class="help" hidden>이 사례는 출처 링크를 준비 중입니다</p>
       </article>
 
-      <div id="toast" class="toast" role="status" hidden></div>
     </main>
 
     <!-- 고정 영역: 저장 바 -->
@@ -301,6 +304,18 @@
       <!-- 저장한 사례는 localStorage의 id 목록으로 그립니다(js/app.js) -->
       <ul id="saved-case-list" class="card-list" hidden></ul>
 
+      <!-- 저장 전체 삭제: 누르면 같은 자리에서 확인(삭제/취소)을 한 번 더 물음 -->
+      <div id="saved-actions" class="saved-actions" hidden>
+        <button id="btn-saved-clear" type="button" class="btn-text">저장 전체 삭제</button>
+        <div id="saved-clear-confirm" class="clear-confirm" role="alert" hidden>
+          <p id="saved-clear-msg" class="clear-msg"></p>
+          <div class="clear-btns">
+            <button id="btn-saved-clear-yes" type="button" class="btn btn-danger">삭제</button>
+            <button id="btn-saved-clear-no" type="button" class="btn">취소</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 상태 영역 (기본 숨김) -->
       <div id="state-saved-filter-empty" class="state-box" hidden>
         <p class="state-title">이 유형으로 저장한 사례가 없습니다</p>
@@ -311,6 +326,15 @@
         <p class="state-desc">사례 카드의 북마크 버튼을 누르면 여기에 모입니다</p>
         <a class="btn btn-primary" href="#cases">사례 보러 가기</a>
       </div>
+
+      <!-- 최근 본 사례: 상세 화면을 연 사례 id를 최근 5건까지 localStorage에 기억 -->
+      <section id="recent-section" class="recent-section" aria-labelledby="recent-title" hidden>
+        <div class="recent-head">
+          <h2 id="recent-title" class="section-title">최근 본 사례</h2>
+          <button id="btn-recent-clear" type="button" class="btn-text">기록 지우기</button>
+        </div>
+        <ul id="recent-case-list" class="card-list"></ul>
+      </section>
     </main>
   </section>
 
@@ -321,6 +345,7 @@
     <a class="tab" data-tab="saved" href="#saved"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>마이</span></a>
   </nav>
 </div>
-<script src="js/app.js?v=20261123l" defer></script>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="js/app.js?v=20261130b" defer></script>
 </body>
 </html>
