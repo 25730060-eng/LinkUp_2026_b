@@ -595,3 +595,9 @@ body .recent-head{display:flex;align-items:center;justify-content:space-between;
 #btn-similar,#btn-save-diag{margin-top:10px}
 .btn-diag-delete{background:none;border:0;cursor:pointer;color:inherit}
 #home-input{min-height:104px}
+
+/* 11/30 결과: 가장 먼저 할 일 */
+.primary-action{margin:12px 0 6px;padding:14px;border-radius:10px;background:var(--steel);color:#fff}
+.primary-label{margin:0 0 6px;font-size:14px;font-weight:700;color:#F3E6CE}
+.primary-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.primary-list li{font-size:20px;line-height:1.5;font-weight:800}
