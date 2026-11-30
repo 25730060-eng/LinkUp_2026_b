@@ -1457,9 +1457,12 @@ body .recent-head{display:flex;align-items:center;justify-content:space-between;
   }
 
   // ----- 상세 -----
-  function fillList(ul, arr) {
+  function fillList(ul, arr, emptyText) {
     ul.replaceChildren();
-    (arr || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    if (!Array.isArray(arr) || !arr.length) {            // 필드 누락·빈 배열: 빈 칸 대신 안내 문구
+      var e = document.createElement('li'); e.textContent = emptyText || '내용이 없습니다'; ul.appendChild(e); return;
+    }
+    arr.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
   }
   function setSource(url) {
     var link = $('source-link'), none = $('source-none');
@@ -1472,9 +1475,9 @@ body .recent-head{display:flex;align-items:center;justify-content:space-between;
     $('case-type').textContent = (typeName[p.typeId] || p.typeId) + (p.isReal ? '' : ' · D(더미 데이터)');
     $('case-title').textContent = p.title;
     $('case-summary').textContent = p.summary || '요약이 없습니다';
-    fillList($('case-risks'), p.riskSigns);
+    fillList($('case-risks'), p.riskSigns, '위험 신호 정보가 없습니다');
     $('case-method').textContent = p.method || '설명이 없습니다';
-    fillList($('case-actions'), p.actions);
+    fillList($('case-actions'), p.actions, '대응 행동 정보가 없습니다. 직접 전화로 확인하고 112·1332에 문의하세요');
     $('case-source').textContent = p.source || (p.isReal ? '출처 확인 중' : 'AI 보완 · 출처 없음');
     $('case-date').textContent = dateText(p);
     var note = $('case-note');
