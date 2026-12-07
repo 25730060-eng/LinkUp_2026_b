@@ -7280,5 +7280,829 @@
       "money"
     ],
     "note": "접수 민원, 사법적 확정 여부 미확인"
+  },
+  {
+    "id": "s-231",
+    "typeId": "accomplice",
+    "title": "'택배 검수' 알바로 위장한 현금 전달 부탁",
+    "summary": "택배 검수 알바라며 현금을 받아 다른 장소에 전달하게 하는 방식",
+    "riskSigns": [
+      "물건 대신 현금 봉투 전달",
+      "일당을 현금으로 선지급",
+      "받는 사람 얼굴 확인 불가"
+    ],
+    "method": "택배 검수 알바라며 현금을 받아 다른 장소에 전달하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-232",
+    "typeId": "accomplice",
+    "title": "'가상계좌 대행' 알바 체크카드 요구",
+    "summary": "가상계좌 대행이라며 체크카드를 받아 범죄 자금 통로로 쓰는 방식",
+    "riskSigns": [
+      "본인 명의 체크카드 요구",
+      "입금 내역을 지우라는 지시",
+      "수당을 건당 지급"
+    ],
+    "method": "가상계좌 대행이라며 체크카드를 받아 범죄 자금 통로로 쓰는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-233",
+    "typeId": "accomplice",
+    "title": "'해외 직구 대행' 명목 계좌 입금 대리 수령",
+    "summary": "직구 대행 정산이라며 계좌로 받은 돈을 다시 보내게 하는 방식",
+    "riskSigns": [
+      "모르는 사람의 입금 반복",
+      "받은 돈을 바로 이체 요구",
+      "수수료 일부 지급"
+    ],
+    "method": "직구 대행 정산이라며 계좌로 받은 돈을 다시 보내게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-234",
+    "typeId": "accomplice",
+    "title": "'리뷰 알바' 보수 입금 후 환급 요구",
+    "summary": "리뷰 알바 보수를 먼저 주어 신뢰를 얻은 뒤 돈 이동을 시키는 방식",
+    "riskSigns": [
+      "적은 보수를 먼저 입금",
+      "큰 금액을 맡기고 되돌려 달라 요청",
+      "메신저로만 지시"
+    ],
+    "method": "리뷰 알바 보수를 먼저 주어 신뢰를 얻은 뒤 돈 이동을 시키는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-235",
+    "typeId": "accomplice",
+    "title": "'중고폰 개통' 알바 명의 대여 요구",
+    "summary": "중고폰 개통을 구실로 명의를 빌려 범죄에 쓰는 방식",
+    "riskSigns": [
+      "신분증 사본과 명의 요구",
+      "개통 후 단말기 전달",
+      "대가 선지급"
+    ],
+    "method": "중고폰 개통을 구실로 명의를 빌려 범죄에 쓰는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "info"
+    ]
+  },
+  {
+    "id": "s-236",
+    "typeId": "accomplice",
+    "title": "'가상자산 입금 확인' 알바 계좌 사용 요구",
+    "summary": "가상자산 거래 확인이라며 계좌를 쓰게 해 자금을 세탁하는 방식",
+    "riskSigns": [
+      "입금 확인 후 바로 출금 요청",
+      "거래 내용을 알려 주지 않음",
+      "수수료 약속"
+    ],
+    "method": "가상자산 거래 확인이라며 계좌를 쓰게 해 자금을 세탁하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-237",
+    "typeId": "accomplice",
+    "title": "'모델 촬영 보증금' 이후 계좌 대여 제안",
+    "summary": "보증금 환급을 조건으로 통장을 빌려 가는 방식",
+    "riskSigns": [
+      "보증금 반환을 미끼로 접근",
+      "통장 대여로 반환 가능 안내",
+      "촬영 일정이 계속 변경"
+    ],
+    "method": "보증금 환급을 조건으로 통장을 빌려 가는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-238",
+    "typeId": "accomplice",
+    "title": "'대리 구매 알바' 카드 결제 대행 요구",
+    "summary": "대리 구매라며 카드를 쓰게 해 사기 수익을 현금화하는 방식",
+    "riskSigns": [
+      "카드를 받아 대신 결제",
+      "결제 후 현금화 요구",
+      "소액 수당 제안"
+    ],
+    "method": "대리 구매라며 카드를 쓰게 해 사기 수익을 현금화하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-239",
+    "typeId": "accomplice",
+    "title": "'콜센터 서류 전달' 알바 현장 직접 전달",
+    "summary": "서류 전달 알바로 속여 현금이 든 봉투를 옮기게 하는 방식",
+    "riskSigns": [
+      "서류 봉투 전달 업무",
+      "전달 장소가 수시로 변경",
+      "현금이 든 봉투일 수 있음"
+    ],
+    "method": "서류 전달 알바로 속여 현금이 든 봉투를 옮기게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-240",
+    "typeId": "romance",
+    "title": "'함께 사업하자' 연인 사칭 사업 자금 요구",
+    "summary": "연인 관계를 만든 뒤 함께 사업을 하자며 자금을 받는 방식",
+    "riskSigns": [
+      "연애 후 공동 사업 제안",
+      "사업 자금 송금 요구",
+      "직접 만남은 계속 미룸"
+    ],
+    "method": "연인 관계를 만든 뒤 함께 사업을 하자며 자금을 받는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-241",
+    "typeId": "romance",
+    "title": "해외 파병 연인 사칭 '휴가비' 요구",
+    "summary": "해외 파병 군인을 사칭해 휴가를 위한 비용을 요구하는 방식",
+    "riskSigns": [
+      "파병 중이라 통화 불가",
+      "휴가비·송금 부탁",
+      "프로필이 지나치게 완벽"
+    ],
+    "method": "해외 파병 군인을 사칭해 휴가를 위한 비용을 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-242",
+    "typeId": "romance",
+    "title": "'신분증 인증 사진' 요구 후 협박",
+    "summary": "신분증과 얼굴 사진을 받아 유포하겠다며 돈을 요구하는 방식",
+    "riskSigns": [
+      "본인 확인용 사진 요구",
+      "받은 사진으로 협박",
+      "가족 연락처 요구"
+    ],
+    "method": "신분증과 얼굴 사진을 받아 유포하겠다며 돈을 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-243",
+    "typeId": "romance",
+    "title": "'투자 수익 인증' 연인 사칭 가짜 앱 설치",
+    "summary": "연인 관계를 이용해 가짜 투자 앱을 설치하고 입금하게 하는 방식",
+    "riskSigns": [
+      "수익 인증 화면 전송",
+      "전용 앱 설치 요구",
+      "추가 입금 압박"
+    ],
+    "method": "연인 관계를 이용해 가짜 투자 앱을 설치하고 입금하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "app"
+    ]
+  },
+  {
+    "id": "s-244",
+    "typeId": "romance",
+    "title": "'가족 장례비' 급한 사정 호소 송금 요구",
+    "summary": "급한 사정을 꾸며 연인에게 돈을 보내게 하는 방식",
+    "riskSigns": [
+      "갑작스러운 가족 사망 이야기",
+      "장례비 송금 요청",
+      "영상통화 회피"
+    ],
+    "method": "급한 사정을 꾸며 연인에게 돈을 보내게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-245",
+    "typeId": "romance",
+    "title": "채팅 앱 '프리미엄 인증' 결제 유도",
+    "summary": "프리미엄 인증을 구실로 결제 정보를 입력하게 하는 방식",
+    "riskSigns": [
+      "프리미엄 인증 링크",
+      "결제 정보 입력 요구",
+      "인증 후 답장이 끊김"
+    ],
+    "method": "프리미엄 인증을 구실로 결제 정보를 입력하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-246",
+    "typeId": "romance",
+    "title": "소개팅 앱 '선물 보관함' 수수료 요구",
+    "summary": "선물 수령 비용을 먼저 내게 하는 방식",
+    "riskSigns": [
+      "선물을 보냈다는 안내",
+      "보관함 수수료 입금 요구",
+      "택배사 직원 사칭"
+    ],
+    "method": "선물 수령 비용을 먼저 내게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-247",
+    "typeId": "romance",
+    "title": "'긴급 수술비' 해외 연인 송금 요청",
+    "summary": "긴급한 사고를 꾸며 수술비를 요구하는 방식",
+    "riskSigns": [
+      "갑작스러운 사고 이야기",
+      "수술비 송금 부탁",
+      "의사라며 연락처 전달"
+    ],
+    "method": "긴급한 사고를 꾸며 수술비를 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-248",
+    "typeId": "romance",
+    "title": "영상통화 녹화 후 '삭제 비용' 요구",
+    "summary": "영상통화를 녹화해 삭제 비용을 요구하는 방식",
+    "riskSigns": [
+      "영상통화 중 노출 유도",
+      "녹화본으로 협박",
+      "삭제 비용 입금 요구"
+    ],
+    "method": "영상통화를 녹화해 삭제 비용을 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-249",
+    "typeId": "app",
+    "title": "'모바일 상품권 선물' 링크로 악성 앱 설치",
+    "summary": "상품권 선물 알림으로 속여 악성 앱을 설치하게 하는 방식",
+    "riskSigns": [
+      "선물 도착 문자",
+      "링크 클릭 후 앱 설치",
+      "연락처 접근 권한 요구"
+    ],
+    "method": "상품권 선물 알림으로 속여 악성 앱을 설치하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "app"
+    ]
+  },
+  {
+    "id": "s-250",
+    "typeId": "app",
+    "title": "'건강보험 환급' 문자 속 앱 설치 요구",
+    "summary": "환급 안내로 속여 앱을 설치하게 하는 방식",
+    "riskSigns": [
+      "환급 대상이라는 안내",
+      "확인 앱 설치 요구",
+      "화면 공유 요청"
+    ],
+    "method": "환급 안내로 속여 앱을 설치하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "app"
+    ]
+  },
+  {
+    "id": "s-251",
+    "typeId": "app",
+    "title": "'결제 승인 알림' 취소 앱 설치 안내",
+    "summary": "결제 승인 알림으로 놀라게 해 앱을 설치하게 하는 방식",
+    "riskSigns": [
+      "모르는 결제 승인 문자",
+      "취소하려면 앱 설치",
+      "상담원 연결 유도"
+    ],
+    "method": "결제 승인 알림으로 놀라게 해 앱을 설치하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "app"
+    ]
+  },
+  {
+    "id": "s-252",
+    "typeId": "app",
+    "title": "'국민 설문 포상금' 링크 앱 설치 유도",
+    "summary": "포상금을 미끼로 앱을 설치하게 하는 방식",
+    "riskSigns": [
+      "포상금 지급 문자",
+      "링크 설문 참여 유도",
+      "앱 설치 후 계좌 입력"
+    ],
+    "method": "포상금을 미끼로 앱을 설치하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "app",
+      "info"
+    ]
+  },
+  {
+    "id": "s-253",
+    "typeId": "fakesite",
+    "title": "가짜 택배 '배송비 결제' 페이지",
+    "summary": "배송비 결제를 구실로 카드 정보를 입력하게 하는 방식",
+    "riskSigns": [
+      "배송비 결제 문자",
+      "카드 정보 입력 요구",
+      "공식과 비슷한 주소"
+    ],
+    "method": "배송비 결제를 구실로 카드 정보를 입력하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-254",
+    "typeId": "fakesite",
+    "title": "가짜 정부 지원금 '신청 사이트'",
+    "summary": "정부 지원금 신청 사이트를 흉내 내 정보를 받는 방식",
+    "riskSigns": [
+      "지원금 신청 안내",
+      "본인 인증 요구",
+      "신청 수수료 결제 안내"
+    ],
+    "method": "정부 지원금 신청 사이트를 흉내 내 정보를 받는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-255",
+    "typeId": "fakesite",
+    "title": "가짜 항공·숙박 '예약 확정' 사이트",
+    "summary": "예약 확정을 가장한 가짜 사이트에서 결제하게 하는 방식",
+    "riskSigns": [
+      "예약 확정 문자",
+      "결제 페이지 이동",
+      "현금 입금 요구"
+    ],
+    "method": "예약 확정을 가장한 가짜 사이트에서 결제하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-256",
+    "typeId": "fakesite",
+    "title": "가짜 중고 거래 '입금 확인' 페이지",
+    "summary": "입금 확인을 구실로 정보를 입력하게 하는 방식",
+    "riskSigns": [
+      "입금 확인 페이지 링크",
+      "인증번호 입력 요구",
+      "판매자 연락이 끊김"
+    ],
+    "method": "입금 확인을 구실로 정보를 입력하게 하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-257",
+    "typeId": "agency",
+    "title": "금융기관 사칭 '대출 한도 조정' 안내",
+    "summary": "대출 한도 조정을 구실로 전화를 걸게 하고 정보를 요구하는 방식",
+    "riskSigns": [
+      "대출 한도 조정 문자",
+      "상담 번호로 전화 요구",
+      "계좌 확인 요구"
+    ],
+    "method": "대출 한도 조정을 구실로 전화를 걸게 하고 정보를 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
+  },
+  {
+    "id": "s-258",
+    "typeId": "agency",
+    "title": "법원 사칭 '출석 요구서' 문자",
+    "summary": "법원 서류를 사칭해 링크로 유도하는 방식",
+    "riskSigns": [
+      "출석 요구서 안내",
+      "링크 접속 요구",
+      "불출석 시 불이익 위협"
+    ],
+    "method": "법원 서류를 사칭해 링크로 유도하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "app",
+      "info"
+    ]
+  },
+  {
+    "id": "s-259",
+    "typeId": "loan",
+    "title": "'대출 보증보험료' 선입금 후 승인 보류",
+    "summary": "보증보험료를 먼저 내게 한 뒤 추가 비용을 요구하는 방식",
+    "riskSigns": [
+      "승인 직전 보증보험료 요구",
+      "입금 후 추가 비용 요구",
+      "담당자가 개인 계좌 안내"
+    ],
+    "method": "보증보험료를 먼저 내게 한 뒤 추가 비용을 요구하는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money"
+    ]
+  },
+  {
+    "id": "s-260",
+    "typeId": "loan",
+    "title": "'저신용자 전용 대출' 문자 속 상담 링크",
+    "summary": "저신용자를 노려 링크로 정보를 모으는 방식",
+    "riskSigns": [
+      "저신용자 전용 문구",
+      "상담 링크로 유도",
+      "개인정보와 소득 서류 요구"
+    ],
+    "method": "저신용자를 노려 링크로 정보를 모으는 방식",
+    "actions": [
+      "문자 속 링크·번호 쓰지 않기",
+      "공식 대표번호로 직접 확인",
+      "금전·앱 설치·개인정보 요구는 거절"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceBasisDate": null,
+    "collectedAt": "2026-12-07",
+    "origin": "AI보완",
+    "isReal": false,
+    "note": "AI 생성 변형 문구. 실제 사건 아님. 출처 미확인.",
+    "demandTags": [
+      "money",
+      "info"
+    ]
   }
 ]
