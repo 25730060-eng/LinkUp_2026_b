@@ -6759,5 +6759,526 @@
       "money",
       "info"
     ]
+  },
+  {
+    "id": "c-403",
+    "typeId": "fakesite",
+    "title": "해외배송 쇼핑몰 미배송 신고",
+    "summary": "해외배송 상품을 주문한 뒤 수개월 동안 물건과 환불을 받지 못했다.",
+    "riskSigns": [
+      "장기 미배송",
+      "환불 미이행"
+    ],
+    "method": "해외배송 상품을 주문한 뒤 수개월 동안 물건과 환불을 받지 못했다.",
+    "actions": [
+      "공식 판매처인지 별도로 확인하세요",
+      "결제 증빙을 보관하고 카드사에 거래 취소 가능 여부를 문의하세요",
+      "1372 소비자상담센터에 상담하세요"
+    ],
+    "source": "국민권익위원회",
+    "sourceUrl": "https://m.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 접수 민원이며 사법적 확정 여부 미확인."
+  },
+  {
+    "id": "c-405",
+    "typeId": "fakesite",
+    "title": "SNS 의류 판매 미배송 신고",
+    "summary": "SNS에서 의류를 판매하던 업체의 장기 미배송과 반복 폐업이 신고됐다.",
+    "riskSigns": [
+      "장기 미배송",
+      "반복적인 사업장 변경"
+    ],
+    "method": "SNS에서 의류를 판매하던 업체의 장기 미배송과 반복 폐업이 신고됐다.",
+    "actions": [
+      "공식 판매처인지 별도로 확인하세요",
+      "결제 증빙을 보관하고 카드사에 거래 취소 가능 여부를 문의하세요",
+      "1372 소비자상담센터에 상담하세요"
+    ],
+    "source": "국민권익위원회",
+    "sourceUrl": "https://m.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 접수 민원이며 사법적 확정 여부 미확인."
+  },
+  {
+    "id": "c-406",
+    "typeId": "romance",
+    "title": "채팅 상대의 의약품 쇼핑몰 투자 요구",
+    "summary": "채팅으로 친분을 쌓은 상대의 투자 권유로 제3자에게 반복 송금했다.",
+    "riskSigns": [
+      "온라인 친분을 이용한 투자 권유",
+      "제3자 계좌 송금"
+    ],
+    "method": "채팅으로 친분을 쌓은 상대의 투자 권유로 제3자에게 반복 송금했다.",
+    "actions": [
+      "추가 송금이나 결제를 중단하세요",
+      "관련 메시지와 거래 내역을 보관하세요",
+      "피해가 의심되면 112와 금융회사에 연락하세요"
+    ],
+    "source": "국민권익위원회",
+    "sourceUrl": "https://m.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 접수 민원이며 사법적 확정 여부 미확인."
+  },
+  {
+    "id": "c-407",
+    "typeId": "romance",
+    "title": "SNS 친분을 이용한 투자금 출금 차단",
+    "summary": "SNS 상대의 권유로 투자했으나 출금 요청 뒤 잔액이 사라졌다고 신고했다.",
+    "riskSigns": [
+      "온라인 상대의 투자 권유",
+      "출금 불가"
+    ],
+    "method": "SNS 상대의 권유로 투자했으나 출금 요청 뒤 잔액이 사라졌다고 신고했다.",
+    "actions": [
+      "추가 송금이나 결제를 중단하세요",
+      "관련 메시지와 거래 내역을 보관하세요",
+      "피해가 의심되면 112와 금융회사에 연락하세요"
+    ],
+    "source": "국민권익위원회",
+    "sourceUrl": "https://m.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 접수 민원이며 사법적 확정 여부 미확인."
+  },
+  {
+    "id": "c-408",
+    "typeId": "loan",
+    "title": "개인사업자 대출 거래실적 요구",
+    "summary": "사업자 대출 광고에 연락처를 남긴 피해자가 거래실적을 요구받아 금전 피해를 입었다.",
+    "riskSigns": [
+      "메신저 대출 상담",
+      "거래실적 명목 송금"
+    ],
+    "method": "사업자 대출 광고에 연락처를 남긴 피해자가 거래실적을 요구받아 금전 피해를 입었다.",
+    "actions": [
+      "추가 송금이나 결제를 중단하세요",
+      "관련 메시지와 거래 내역을 보관하세요",
+      "피해가 의심되면 112와 금융회사에 연락하세요"
+    ],
+    "source": "금융감독원",
+    "sourceUrl": "https://image.kebhana.com/cont/customer/customer04/customer0408/__icsFiles/afieldfile/2025/06/10/customer0408_img_250610.pdf",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 금융감독원 공개 피해 사례."
+  },
+  {
+    "id": "c-409",
+    "typeId": "loan",
+    "title": "정부지원 대출 계약위반 사칭",
+    "summary": "정부지원 대출을 신청한 피해자에게 기존 금융회사인 척 접근해 계약 위반을 주장하며 상환금을 요구했다.",
+    "riskSigns": [
+      "정부지원 대출 전화",
+      "계약 위반 명목 상환 요구"
+    ],
+    "method": "정부지원 대출을 신청한 피해자에게 기존 금융회사인 척 접근해 계약 위반을 주장하며 상환금을 요구했다.",
+    "actions": [
+      "추가 송금이나 결제를 중단하세요",
+      "관련 메시지와 거래 내역을 보관하세요",
+      "피해가 의심되면 112와 금융회사에 연락하세요"
+    ],
+    "source": "금융감독원",
+    "sourceUrl": "https://image.kebhana.com/cont/customer/customer04/customer0408/__icsFiles/afieldfile/2025/06/10/customer0408_img_250610.pdf",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "원문 재확인. 금융감독원 공개 피해 사례."
+  },
+  {
+    "id": "c-421",
+    "typeId": "agency",
+    "title": "카드 배송 사칭 안전계좌 피해",
+    "summary": "카드 배송을 빙자한 연락 이후 기관 사칭으로 예금을 편취당했다.",
+    "riskSigns": [
+      "미신청 카드",
+      "안전계좌"
+    ],
+    "method": "카드 배송을 빙자한 연락 이후 기관 사칭으로 예금을 편취당했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "금융감독원 소비자경보 2024-29호",
+    "sourceUrl": "https://image.kebhana.com/cont/download/menu/menu08/notice_1503108.pdf",
+    "sourceBasisDate": "2024-08-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "공개 피해 사례"
+  },
+  {
+    "id": "c-422",
+    "typeId": "loan",
+    "title": "유튜브 대출 광고 보증금 피해",
+    "summary": "대출 광고에 연락처를 남겼다가 보증금 명목으로 금전을 빼앗겼다.",
+    "riskSigns": [
+      "대출 광고",
+      "보증금"
+    ],
+    "method": "대출 광고에 연락처를 남겼다가 보증금 명목으로 금전을 빼앗겼다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "금융감독원 소비자경보 2024-29호",
+    "sourceUrl": "https://image.kebhana.com/cont/download/menu/menu08/notice_1503108.pdf",
+    "sourceBasisDate": "2024-08-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "공개 피해 사례"
+  },
+  {
+    "id": "c-423",
+    "typeId": "loan",
+    "title": "신용점수 개선 예치금 피해",
+    "summary": "신용점수 개선을 빙자한 예치금 요구로 피해를 입었다.",
+    "riskSigns": [
+      "신용점수 개선",
+      "선입금"
+    ],
+    "method": "신용점수 개선을 빙자한 예치금 요구로 피해를 입었다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "금융감독원 소비자경보 2024-29호",
+    "sourceUrl": "https://image.kebhana.com/cont/download/menu/menu08/notice_1503108.pdf",
+    "sourceBasisDate": "2024-08-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "공개 피해 사례"
+  },
+  {
+    "id": "c-424",
+    "typeId": "app",
+    "title": "속도위반 문자 명의도용 대출",
+    "summary": "과태료 문자로 악성 앱에 감염되어 명의도용 대출 피해를 입었다.",
+    "riskSigns": [
+      "과태료 링크",
+      "명의도용"
+    ],
+    "method": "과태료 문자로 악성 앱에 감염되어 명의도용 대출 피해를 입었다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "금융감독원 소비자경보 2024-29호",
+    "sourceUrl": "https://image.kebhana.com/cont/download/menu/menu08/notice_1503108.pdf",
+    "sourceBasisDate": "2024-08-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "app",
+      "info"
+    ],
+    "note": "공개 피해 사례"
+  },
+  {
+    "id": "c-425",
+    "typeId": "loan",
+    "title": "인터넷뱅킹 가입 조건 대출 예방",
+    "summary": "350만 원 대출을 조건으로 인터넷뱅킹 가입을 요구받았고 직원이 신고했다.",
+    "riskSigns": [
+      "뱅킹 가입 요구",
+      "대출 약속"
+    ],
+    "method": "350만 원 대출을 조건으로 인터넷뱅킹 가입을 요구받았고 직원이 신고했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2026-01",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-426",
+    "typeId": "agency",
+    "title": "카드 사칭 2천만 원 이체 예방",
+    "summary": "카드 관련 전화 후 예금 이체를 시도했으나 경찰 확인으로 예방됐다.",
+    "riskSigns": [
+      "카드 관련 전화",
+      "전액 이체"
+    ],
+    "method": "카드 관련 전화 후 예금 이체를 시도했으나 경찰 확인으로 예방됐다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2026-01",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-427",
+    "typeId": "loan",
+    "title": "OTP 재발행 요구 대출 예방",
+    "summary": "거래실적 명목으로 OTP 재발행과 이체한도 변경을 요구받아 직원이 신고했다.",
+    "riskSigns": [
+      "OTP 재발행",
+      "이체한도 변경"
+    ],
+    "method": "거래실적 명목으로 OTP 재발행과 이체한도 변경을 요구받아 직원이 신고했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2026-02",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-428",
+    "typeId": "fakesite",
+    "title": "투자금 회수 세금 송금 예방",
+    "summary": "투자금 회수에 필요하다는 세금 700만 원 송금 시도를 직원이 발견했다.",
+    "riskSigns": [
+      "투자금 회수 세금",
+      "추가 송금"
+    ],
+    "method": "투자금 회수에 필요하다는 세금 700만 원 송금 시도를 직원이 발견했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2026-03",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-429",
+    "typeId": "family",
+    "title": "자녀 납치 협박 현금 요구 예방",
+    "summary": "자녀 납치를 주장하며 1천만 원을 요구했으나 직원이 자녀 안전을 확인했다.",
+    "riskSigns": [
+      "자녀 납치 주장",
+      "현금 요구"
+    ],
+    "method": "자녀 납치를 주장하며 1천만 원을 요구했으나 직원이 자녀 안전을 확인했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2025-02",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-430",
+    "typeId": "loan",
+    "title": "대출 약정 위반 1천만 원 이체 예방",
+    "summary": "약정 위반을 이유로 상환을 요구받았으나 경찰 확인으로 예방됐다.",
+    "riskSigns": [
+      "약정 위반 주장",
+      "개인 계좌"
+    ],
+    "method": "약정 위반을 이유로 상환을 요구받았으나 경찰 확인으로 예방됐다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2025-02",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-431",
+    "typeId": "agency",
+    "title": "검찰 사칭 정기예금 해지 예방",
+    "summary": "검찰 사칭으로 4,600만 원 인출을 요구받았으나 우체국에서 예방했다.",
+    "riskSigns": [
+      "검찰 사칭",
+      "예금 해지"
+    ],
+    "method": "검찰 사칭으로 4,600만 원 인출을 요구받았으나 우체국에서 예방했다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2025-03",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-432",
+    "typeId": "agency",
+    "title": "카드사 사칭 6천만 원 수표 요구",
+    "summary": "카드 배송 연락 후 범죄 연루를 주장하며 수표와 새 휴대폰을 요구한 사건이다.",
+    "riskSigns": [
+      "미신청 카드",
+      "수표 요구"
+    ],
+    "method": "카드 배송 연락 후 범죄 연루를 주장하며 수표와 새 휴대폰을 요구한 사건이다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "우체국금융 보이스피싱 예방 사례",
+    "sourceUrl": "https://m.epostbank.go.kr/FMUISB0105.do",
+    "sourceBasisDate": "2025-03",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "실제 예방·대응 사례. 기준일은 발생 월이며 게시일 미상"
+  },
+  {
+    "id": "c-433",
+    "typeId": "fakesite",
+    "title": "브랜드 모방 할인몰 취소 민원",
+    "summary": "브랜드 모방 사이트 결제 취소가 처리되지 않았다는 민원이 접수됐다.",
+    "riskSigns": [
+      "브랜드 모방",
+      "취소 지연"
+    ],
+    "method": "브랜드 모방 사이트 결제 취소가 처리되지 않았다는 민원이 접수됐다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "국민권익위원회 민원예보",
+    "sourceUrl": "https://www.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "접수 민원, 사법적 확정 여부 미확인"
+  },
+  {
+    "id": "c-434",
+    "typeId": "fakesite",
+    "title": "드론 투자 광고 출금 불가 민원",
+    "summary": "드론 투자 광고로 총 500만 원을 입금한 뒤 출금이 되지 않았다는 신고가 접수됐다.",
+    "riskSigns": [
+      "투자 광고",
+      "출금 불가"
+    ],
+    "method": "드론 투자 광고로 총 500만 원을 입금한 뒤 출금이 되지 않았다는 신고가 접수됐다.",
+    "actions": [
+      "추가 송금이나 개인정보 제공을 중단하세요",
+      "공식 연락처로 사실을 확인하세요",
+      "피해가 의심되면 금융회사 및 경찰 112에 연락하세요"
+    ],
+    "source": "국민권익위원회 민원예보",
+    "sourceUrl": "https://www.acrc.go.kr/boardDownload.es?bid=4A&list_no=91523&seq=2",
+    "sourceBasisDate": "2025-05-22",
+    "collectedAt": "2026-12-07",
+    "origin": "직접조사",
+    "isReal": true,
+    "demandTags": [
+      "money"
+    ],
+    "note": "접수 민원, 사법적 확정 여부 미확인"
   }
 ]
