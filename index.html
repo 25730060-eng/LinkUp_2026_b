@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- 똑똑 안심톡 wireframe v0.7 (2026-11-30) · 변경 이력은 README.md -->
+<!-- 똑똑 안심톡 wireframe v0.8 (2026-12-07) · 변경 이력은 README.md -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>똑똑 안심톡</title>
-<link rel="stylesheet" href="css/style.css?v=20261130i">
+<link rel="stylesheet" href="css/style.css?v=20261130j">
 </head>
 <body>
 <!-- 규칙: id = JS가 한 번만 찾는 요소 / class = 반복 요소 / data-field = JSON 필드명(camelCase) 그대로 -->
@@ -140,6 +140,7 @@
 
         <a id="btn-similar" class="btn btn-wide" href="#cases"><span>같은 유형 사례 <span id="similar-count">0</span>건 보기</span></a>
         <button id="btn-save-diag" type="button" class="btn btn-wide" aria-pressed="false">이 결과 저장</button>
+        <p id="storage-note" class="field-error" role="alert" hidden>이 기기에서는 저장을 쓸 수 없습니다. 진단과 사례 보기는 그대로 사용할 수 있어요</p>
         <p class="privacy-note">저장하는 것은 유형과 날짜뿐이고, 입력한 문구는 저장하지 않습니다</p>
       </div>
 
@@ -219,6 +220,7 @@
       <!-- 카드 목록: data/cases_all.json 을 불러와 template#case-card-tpl 로 만들어 채웁니다 -->
       <ul id="case-list" class="card-list" hidden></ul>
       <nav id="pager" class="pager" aria-label="페이지 이동" hidden></nav>
+      <p id="list-hint" class="notice-small" hidden>카드를 누르면 상세 화면으로 이동합니다</p>
       <template id="case-card-tpl">
         <li class="case-card" data-id="" data-type="">
           <div class="case-line">
@@ -277,6 +279,7 @@
 
     <!-- 고정 영역: 저장 바 -->
     <div class="bottom-bar">
+      <p id="storage-note-detail" class="field-error" role="alert" hidden>이 기기에서는 저장을 쓸 수 없습니다</p>
       <button id="btn-save-case" type="button" class="btn btn-primary btn-lg" aria-pressed="false">저장</button>
     </div>
   </section>
@@ -357,6 +360,6 @@
   </nav>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script src="js/app.js?v=20261130i" defer></script>
+<script src="js/app.js?v=20261130j" defer></script>
 </body>
 </html>
